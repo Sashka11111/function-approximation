@@ -12,17 +12,18 @@
         <h1>Апроксимація функцій</h1>
         <p class="subtitle">Лагранж + МНК</p>
 
+        <label for="datasetSelect">Виберіть кількість точок</label>
+        <select id="datasetSelect">
+          <option value="v5">5 точок</option>
+          <option value="v10">10 точок</option>
+          <option value="v20">20 точок</option>
+        </select>
+
+        <label for="datasetSelect">Виберіть метод</label>
         <select id="methodSelect">
           <option value="lsm">МНК (регресія)</option>
           <option value="lagrange">Лагранж (інтерполяція)</option>
         </select>
-
-        <div class="input-form">
-          <input type="number" id="inputX" placeholder="X значення" />
-          <input type="number" id="inputY" placeholder="Y значення" />
-
-          <button id="btnAdd">Додати точку</button>
-        </div>
 
         <div class="display-area">
           <h3>Точки:</h3>

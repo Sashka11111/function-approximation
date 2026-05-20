@@ -1,11 +1,59 @@
 const points = []
 const ctx = document.getElementById('myScatterChart').getContext('2d')
+const datasets = {
+  v5: [
+    { x: 0, y: 1.2 },
+    { x: 2, y: 3.5 },
+    { x: 4, y: 4.1 },
+    { x: 6, y: 5.8 },
+    { x: 8, y: 9.2 },
+  ],
 
-function addPoint(x, y) {
-  points.push({ x, y })
-  updateVisualization()
+  v10: [
+    { x: 0, y: 1 },
+    { x: 1, y: 1.1 },
+    { x: 2, y: 1.5 },
+    { x: 3, y: 2.2 },
+    { x: 4, y: 3.5 },
+    { x: 5, y: 5.8 },
+    { x: 6, y: 9.2 },
+    { x: 7, y: 15.1 },
+  ],
+
+  v20: [
+    { x: 1, y: 0.1 },
+    { x: 1.5, y: 0.4 },
+    { x: 2, y: 0.7 },
+    { x: 2.5, y: 0.9 },
+    { x: 3, y: 1.1 },
+    { x: 3.5, y: 1.3 },
+    { x: 4, y: 1.4 },
+    { x: 4.5, y: 1.5 },
+    { x: 5, y: 1.6 },
+    { x: 5.5, y: 1.7 },
+    { x: 6, y: 1.8 },
+    { x: 6.5, y: 1.85 },
+    { x: 7, y: 1.9 },
+    { x: 7.5, y: 1.95 },
+    { x: 8, y: 2.0 },
+    { x: 8.5, y: 2.1 },
+    { x: 9, y: 2.2 },
+    { x: 9.5, y: 2.25 },
+    { x: 10, y: 2.3 },
+    { x: 10.5, y: 2.4 },
+  ],
+}
+function loadDataset(key) {
+  points.length = 0 // очищаємо масив
+
+  const data = datasets[key]
+
+  for (const p of data) {
+    points.push(p)
+  }
+
   renderPoints()
-  updateLagrange()
+  updateVisualization()
 }
 
 function renderPoints() {
@@ -22,6 +70,10 @@ function renderPoints() {
 document.getElementById('methodSelect').onchange = (e) => {
   currentMethod = e.target.value
   updateVisualization()
+}
+
+document.getElementById('datasetSelect').onchange = (e) => {
+  loadDataset(e.target.value)
 }
 
 function updateVisualization() {
@@ -64,18 +116,6 @@ function updateVisualization() {
   }
 
   myScatterChart.update()
-}
-
-document.getElementById('btnAdd').onclick = () => {
-  const x = parseFloat(document.getElementById('inputX').value)
-  const y = parseFloat(document.getElementById('inputY').value)
-
-  if (isNaN(x) || isNaN(y)) return
-
-  addPoint(x, y)
-
-  document.getElementById('inputX').value = ''
-  document.getElementById('inputY').value = ''
 }
 
 const myScatterChart = new Chart(ctx, {
