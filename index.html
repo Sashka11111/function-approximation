@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <title>Апроксимація</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
 
   <body>
@@ -14,17 +17,19 @@
 
         <label for="datasetSelect">Виберіть кількість точок</label>
         <select id="datasetSelect">
+          <option value="" disabled selected hidden>-- Оберіть кількість точок --</option>
           <option value="v5">5 точок</option>
           <option value="v10">10 точок</option>
           <option value="v20">20 точок</option>
         </select>
 
-        <label for="datasetSelect">Виберіть метод</label>
+        <label for="methodSelect">Виберіть метод</label>
         <select id="methodSelect">
+          <option value="" disabled selected hidden>-- Оберіть метод --</option>
           <option value="lsm">МНК (регресія)</option>
           <option value="lagrange">Лагранж (інтерполяція)</option>
         </select>
-
+        <div id="metrics"></div>
         <div class="display-area">
           <h3>Точки:</h3>
           <ul id="pointsList"></ul>
