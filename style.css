@@ -1,37 +1,97 @@
 body {
-    font-family: sans-serif;
-    background: #f0f0f0;
-    display: flex;
-    justify-content: center;
-    padding: 50px;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #0a192f, #020617);
+  color: #e6f1ff;
 }
 
-#app {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    width: 300px;
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+.panel {
+  padding: 20px;
+}
+
+.left {
+  width: 320px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+}
+
+h1 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 12px;
+  opacity: 0.7;
 }
 
 .input-form {
-    margin: 20px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
 }
 
-input, button {
-    padding: 8px;
+input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  outline: none;
+}
+
+input:focus {
+  border-color: #00d2ff;
 }
 
 button {
-    background: #007bff;
-    color: white;
-    border: none;
-    cursor: pointer;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #00d2ff, #9d50bb);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
 button:hover {
-    background: #0056b3;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00d2ff;
+}
+
+.display-area {
+  margin-top: 20px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 8px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+canvas {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 10px;
 }

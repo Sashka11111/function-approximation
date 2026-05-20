@@ -1,25 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <title>ЛР4 - Спіраль 1 (Мінімальна)</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <div id="app">
-        <h1>Апроксимація: Введення даних</h1>
-        
+  <head>
+    <meta charset="UTF-8" />
+    <title>Апроксимація</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="panel left">
+        <h1>Апроксимація функцій</h1>
+        <p class="subtitle">Лагранж + МНК</p>
+
         <div class="input-form">
-            <input type="number" id="inputX" placeholder="X">
-            <input type="number" id="inputY" placeholder="Y">
-            <button id="btnAdd">Додати</button>
+          <input type="number" id="inputX" placeholder="X значення" />
+          <input type="number" id="inputY" placeholder="Y значення" />
+
+          <button id="btnAdd">Додати точку</button>
         </div>
 
         <div class="display-area">
-            <h3>Введені точки:</h3>
-            <ul id="pointsList"></ul>
+          <h3>Точки:</h3>
+          <ul id="pointsList"></ul>
         </div>
+      </div>
+
+      <div class="panel right">
+        <h2>Графік</h2>
+        <canvas id="myScatterChart"></canvas>
+      </div>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
